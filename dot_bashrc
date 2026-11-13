@@ -14,7 +14,6 @@ esac
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.cache/.bun/bin:$PATH"
 export PATH="$HOME/.config/.foundry/bin:$PATH"
-export PATH="$HOME/.dotnetup:$PATH"
 export PATH="$HOME/.dotnet/tools:$PATH"
 
 # If not running interactively, don't do anything
@@ -367,3 +366,12 @@ export PATH="$HOME/.grok/bin:$PATH"
 [[ -r "$HOME/.grok/completions/bash/grok.bash" ]] && source "$HOME/.grok/completions/bash/grok.bash"
 # <<< grok installer <<<
 
+# >>> Miyo CLI >>>
+export PATH="$HOME/.miyo/bin:$PATH"
+# <<< Miyo CLI <<<
+
+# dotnetup: begin
+if [ -x "$HOME/.dotnetup/dotnetup" ]; then
+    eval "$("$HOME/.dotnetup/dotnetup" env script --shell bash --dotnet --dotnetup)"
+fi
+# dotnetup: end
